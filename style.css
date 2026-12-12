@@ -232,21 +232,28 @@ a.tile:focus-visible { outline: 4px solid var(--navy); outline-offset: 3px; }
   padding: 24px 16px;
 }
 
+/* Always an A4 portrait sheet, scaled down on small screens.
+   Sizes on the sheet follow its width (--mm = 1 mm at full size), because browsers print
+   real mm at different scales; this way 8 cards fit on one page everywhere. */
 .page {
-  width: min(210mm, 100% - 32px);
+  --sheet: min(210mm, 100vw - 24px);
+  --mm: calc(100cqw / 186);
+  container-type: inline-size;
+  width: var(--sheet);
+  height: calc(var(--sheet) * 297 / 210);
   margin: 0 auto 24px;
-  padding: clamp(12px, 3vw, 12mm);
-  border: 1px solid #b9c4d1;
+  padding: calc(var(--sheet) * 12 / 210);
+  outline: 1px solid #b9c4d1;
   background: #fff;
   color: #000;
 }
 
-.page .banner { display: block; width: auto; max-width: 100%; height: auto; max-height: 26mm; margin: 0 auto 4mm; }
+.page .banner { display: block; width: auto; height: calc(26 * var(--mm)); margin: 0 auto calc(4 * var(--mm)); }
 
 .cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4mm;
+  gap: calc(4 * var(--mm));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -255,23 +262,23 @@ a.tile:focus-visible { outline: 4px solid var(--navy); outline-offset: 3px; }
 /* Plain white with a dark line: stays clear on a black-and-white copier and is easy to cut out. */
 .card {
   display: grid;
-  grid-template-columns: 28mm 34mm;
+  grid-template-columns: calc(31 * var(--mm)) calc(37 * var(--mm));
   grid-template-rows: auto 1fr auto;
   align-items: center;
   justify-content: space-evenly;
-  height: 52mm;
-  padding: 2.5mm 2mm 2mm;
-  border: 0.4mm solid #444;
-  border-radius: 3mm;
+  height: calc(53 * var(--mm));
+  padding: calc(2.5 * var(--mm)) calc(2 * var(--mm)) calc(2 * var(--mm));
+  border: max(1px, calc(0.4 * var(--mm))) solid #444;
+  border-radius: calc(3 * var(--mm));
   text-align: center;
 }
 
 .card .name, .card .address { grid-column: 1 / -1; }
-.card .name { font-size: 13pt; line-height: 1.15; }
-.card .version { font-size: 10pt; font-weight: 600; white-space: nowrap; }
-.card .icon { display: block; width: 28mm; height: 28mm; border-radius: 4mm; }
-.card .qr svg { display: block; width: 34mm; height: 34mm; }
-.card .address { font-size: 8.5pt; line-height: 1.2; white-space: nowrap; }
+.card .name { font-size: calc(4.6 * var(--mm)); line-height: 1.15; }
+.card .version { font-size: calc(3.5 * var(--mm)); font-weight: 600; white-space: nowrap; }
+.card .icon { display: block; width: calc(31 * var(--mm)); height: calc(31 * var(--mm)); border-radius: calc(4 * var(--mm)); }
+.card .qr svg { display: block; width: calc(37 * var(--mm)); height: calc(37 * var(--mm)); }
+.card .address { font-size: calc(3 * var(--mm)); line-height: 1.2; white-space: nowrap; }
 
 /* Picture beside the text: the tick goes to the picture so it never covers the name. */
 @media (max-width: 1000px) {
@@ -279,16 +286,15 @@ a.tile:focus-visible { outline: 4px solid var(--navy); outline-offset: 3px; }
 }
 
 @media screen and (max-width: 700px) {
-  .cards { grid-template-columns: 1fr; }
   .pick-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 10px; }
   .pick-bar .count { grid-column: 1 / -1; }
   .pick-bar button { min-height: 44px; padding: 4px 8px; font-size: 0.95rem; line-height: 1.15; }
 }
 
 @media print {
-  @page { size: A4; margin: 12mm; }
+  @page { size: A4 portrait; margin: 12mm; }
   .sheet-tools { display: none; }
   /* The small side padding keeps the outer card lines from being cut off. */
-  .page { width: auto; margin: 0; padding: 0 0.5mm; border: 0; break-after: page; }
+  .page { width: auto; height: auto; margin: 0; padding: 0 0.5mm; outline: 0; break-after: page; }
   .page:last-child { break-after: auto; }
 }
