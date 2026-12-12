@@ -6,7 +6,7 @@
   <title>Digitaler Werkzeugkasten für Sonderschule und Integration</title>
   <meta name="description" content="Apps für Sonderschule und Integration: Uhrzeit lernen, mit Bildkarten kommunizieren, Gesagtes in Bildern zeigen.">
   <meta name="theme-color" content="#ffffff">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <header>
@@ -18,9 +18,19 @@
   </header>
 
   <main>
-    <!-- To add a tool, copy one <li> block and change the link, picture, name and text. -->
+    <!-- Shown by the script below; without JavaScript all tiles stay visible. -->
+    <div class="filter" role="group" aria-label="Apps nach Bereich filtern" hidden>
+      <button type="button" data-area="" aria-pressed="true">Alle</button>
+      <button type="button" data-area="mathematik" aria-pressed="false">Mathematik</button>
+      <button type="button" data-area="uk" aria-pressed="false">Unterstützte Kommunikation</button>
+      <button type="button" data-area="strukturierung" aria-pressed="false">Strukturierung</button>
+      <button type="button" data-area="sprache" aria-pressed="false">Sprache</button>
+    </div>
+
+    <!-- To add a tool, copy one <li> block and change the link, picture, name and text.
+         data-areas lists the filter areas, separated by spaces: mathematik uk strukturierung sprache -->
     <ul class="tiles">
-      <li>
+      <li data-areas="mathematik">
         <a class="tile" href="https://martinafriker.github.io/uhrzeit/">
           <img src="img/uhr-stellen.png" width="256" height="256" alt="">
           <span class="text">
@@ -29,7 +39,7 @@
           </span>
         </a>
       </li>
-      <li>
+      <li data-areas="uk">
         <a class="tile" href="https://martinafriker.github.io/sprechbrett/">
           <img src="img/sprechbrett.png" width="256" height="256" alt="">
           <span class="text">
@@ -38,7 +48,7 @@
           </span>
         </a>
       </li>
-      <li>
+      <li data-areas="uk strukturierung">
         <a class="tile" href="https://martinafriker.github.io/gesagt-gezeigt/">
           <img src="img/gesagt-gezeigt.png" width="256" height="256" alt="">
           <span class="text">
@@ -47,7 +57,7 @@
           </span>
         </a>
       </li>
-      <li>
+      <li data-areas="strukturierung">
         <!-- No public address yet. Once there is one: change <div> to <a href="..."> and remove the note. -->
         <div class="tile">
           <img src="img/bus-timer.svg" width="256" height="256" alt="">
@@ -58,7 +68,7 @@
           </span>
         </div>
       </li>
-      <li>
+      <li data-areas="uk strukturierung">
         <a class="tile" href="https://bildrezepte.urff.app/">
           <img src="img/bildrezepte.svg" width="256" height="256" alt="">
           <span class="text">
@@ -67,7 +77,7 @@
           </span>
         </a>
       </li>
-      <li>
+      <li data-areas="uk">
         <a class="tile" href="https://symbole.urff.app/">
           <img src="img/bildwort.svg" width="256" height="256" alt="">
           <span class="text">
@@ -76,7 +86,7 @@
           </span>
         </a>
       </li>
-      <li>
+      <li data-areas="sprache mathematik">
         <a class="tile" href="https://lernsachen.online/heft/">
           <img src="img/lernsachen-heft.svg" width="256" height="256" alt="">
           <span class="text">
@@ -85,7 +95,7 @@
           </span>
         </a>
       </li>
-      <li>
+      <li data-areas="sprache">
         <a class="tile" href="https://martinafriker.github.io/vocal-race/">
           <img src="img/vokal-rennen.png" width="256" height="256" alt="">
           <span class="text">
@@ -94,7 +104,7 @@
           </span>
         </a>
       </li>
-      <li>
+      <li data-areas="mathematik">
         <a class="tile" href="https://martinafriker.github.io/rechentraining/">
           <img src="img/rechentraining.png" width="256" height="256" alt="">
           <span class="text">
@@ -105,5 +115,20 @@
       </li>
     </ul>
   </main>
+
+  <script>
+    const filter = document.querySelector('.filter');
+    const buttons = [...filter.querySelectorAll('button')];
+    const items = [...document.querySelectorAll('.tiles > li')];
+
+    filter.addEventListener('click', (event) => {
+      const chosen = event.target.closest('button');
+      if (!chosen) return;
+      const area = chosen.dataset.area;
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button === chosen));
+      for (const item of items) item.hidden = area !== '' && !item.dataset.areas.split(' ').includes(area);
+    });
+    filter.hidden = false;
+  </script>
 </body>
 </html>
