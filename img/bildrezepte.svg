@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <rect width="192" height="192" fill="#f28c5b"/>
+  <!-- Steam -->
+  <path d="M74 30q-10 10 0 20t0 20M96 24q-10 10 0 20t0 20M118 30q-10 10 0 20t0 20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+  <!-- Pot -->
+  <rect x="26" y="98" width="140" height="14" rx="7" fill="#12326b"/>
+  <path d="M44 86h104v52a20 20 0 0 1-20 20H64a20 20 0 0 1-20-20z" fill="#fff"/>
+  <rect x="38" y="80" width="116" height="14" rx="7" fill="#12326b"/>
+  <!-- Picture steps on the pot -->
+  <circle cx="70" cy="126" r="10" fill="#e5484d"/>
+  <path d="M96 115l11 21H85z" fill="#8fbf45"/>
+  <rect x="113" y="116" width="19" height="19" rx="4" fill="#ffc93c"/>
+</svg>

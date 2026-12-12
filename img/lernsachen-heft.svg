@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <rect width="192" height="192" fill="#ffd470"/>
+  <!-- Exercise book -->
+  <rect x="40" y="28" width="104" height="136" rx="10" fill="#3f87cf"/>
+  <rect x="58" y="28" width="86" height="136" rx="8" fill="#fff"/>
+  <path d="M72 58h56M72 80h56M72 102h56M72 124h30" stroke="#bcd9f7" stroke-width="5" stroke-linecap="round"/>
+  <path d="M74 78q7-22 13-4t13 0 13 0" fill="none" stroke="#12326b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pencil -->
+  <g transform="translate(106 142) rotate(-45)">
+    <path d="M0 0l18-10v20z" fill="#fbe3c0"/>
+    <path d="M0 0l7-4v8z" fill="#12326b"/>
+    <rect x="18" y="-10" width="52" height="20" fill="#8fbf45"/>
+    <rect x="70" y="-10" width="12" height="20" rx="4" fill="#e5484d"/>
+  </g>
+</svg>

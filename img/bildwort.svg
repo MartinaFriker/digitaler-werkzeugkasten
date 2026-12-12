@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <rect width="192" height="192" fill="#bcd9f7"/>
+  <!-- Symbol cards -->
+  <rect x="26" y="28" width="60" height="60" rx="12" fill="#fff"/>
+  <rect x="98" y="28" width="60" height="60" rx="12" fill="#fff"/>
+  <rect x="26" y="100" width="60" height="60" rx="12" fill="#fff"/>
+  <path d="M56 41l20 17v18H36V58z" fill="#e5484d"/>
+  <circle cx="128" cy="58" r="18" fill="#ffc93c"/>
+  <circle cx="121" cy="54" r="3" fill="#12326b"/>
+  <circle cx="135" cy="54" r="3" fill="#12326b"/>
+  <path d="M120 63q8 8 16 0" fill="none" stroke="#12326b" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="56" cy="123" r="14" fill="#8fbf45"/>
+  <rect x="52" y="132" width="8" height="18" fill="#12326b"/>
+  <!-- Magnifier -->
+  <path d="M143 145l22 22" stroke="#12326b" stroke-width="13" stroke-linecap="round"/>
+  <circle cx="126" cy="128" r="25" fill="#fff" stroke="#12326b" stroke-width="9"/>
+</svg>
