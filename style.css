@@ -2,7 +2,8 @@
   --navy: #12326b;
   --blue: #3f87cf;
   --box-blue: #2b6cb0; /* darker side of the toolbox, readable with white text */
-  --pale: #e1edfc;
+  --pale: #e0edfd; /* background shape in the banner */
+  --pale-edge: #c3daf5;
   --yellow: #ffd470;
 }
 
@@ -77,9 +78,9 @@ h1 img { display: block; width: 100%; height: auto; }
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  border: 3px solid var(--pale);
+  border: 3px solid var(--pale-edge);
   border-radius: 24px;
-  background: #fff;
+  background: var(--pale);
   color: inherit;
   text-decoration: none;
 }
@@ -99,7 +100,7 @@ h1 img { display: block; width: 100%; height: auto; }
 .text .url {
   margin-top: auto;
   padding-top: 6px;
-  color: var(--box-blue);
+  color: #245c99;
   font-size: 0.95rem;
   font-weight: 600;
   line-height: 1.3;
@@ -116,9 +117,8 @@ h1 img { display: block; width: 100%; height: auto; }
   font-weight: 600;
 }
 
-a.tile { border-color: #a9cbf0; }
 a.tile:hover { border-color: var(--blue); }
-a.tile:active { background: var(--pale); }
+a.tile:active { background: var(--pale-edge); }
 a.tile:focus-visible { outline: 4px solid var(--navy); outline-offset: 3px; }
 
 /* Tablet: two by two, with the picture beside the text */
