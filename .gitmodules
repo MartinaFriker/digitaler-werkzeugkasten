@@ -1,0 +1,20 @@
+[submodule "sprechbrett"]
+	path = sprechbrett
+	url = https://github.com/MartinaFriker/sprechbrett.git
+	branch = main
+[submodule "gesagt-gezeigt"]
+	path = gesagt-gezeigt
+	url = https://github.com/MartinaFriker/gesagt-gezeigt.git
+	branch = main
+[submodule "vocal-race"]
+	path = vocal-race
+	url = https://github.com/MartinaFriker/vocal-race.git
+	branch = main
+[submodule "uhrzeit"]
+	path = uhrzeit
+	url = https://github.com/MartinaFriker/uhrzeit.git
+	branch = main
+[submodule "rechentraining"]
+	path = rechentraining
+	url = https://github.com/MartinaFriker/rechentraining.git
+	branch = main
