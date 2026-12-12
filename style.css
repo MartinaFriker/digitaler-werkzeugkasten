@@ -130,7 +130,7 @@ a.tile:focus-visible { outline: 4px solid var(--navy); outline-offset: 3px; }
   .tile img { flex: none; width: 104px; margin-left: 16px; border-radius: 18px; }
   .text { padding: 16px; }
   .text em { margin-top: 4px; }
-  .text .url { margin-top: 0; padding-top: 2px; }
+  .text .url { margin-top: 0; padding-top: 2px; font-size: 0.85rem; }
 }
 
 /* Phone: one tile per row */
@@ -143,3 +143,6 @@ a.tile:focus-visible { outline: 4px solid var(--navy); outline-offset: 3px; }
 
 /* Break long addresses only after the slash, never at a hyphen. */
 .url .path { white-space: nowrap; }
+
+/* Label right below the name, e.g. "Version Schweiz" */
+.text em.version { margin-top: 0; }

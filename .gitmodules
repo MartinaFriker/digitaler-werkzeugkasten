@@ -18,3 +18,7 @@
 	path = rechentraining
 	url = https://github.com/MartinaFriker/rechentraining.git
 	branch = main
+[submodule "lernsachen-heft-ch"]
+	path = lernsachen-heft-ch
+	url = https://github.com/MartinaFriker/Lernsachen-Heft-CH.git
+	branch = main
