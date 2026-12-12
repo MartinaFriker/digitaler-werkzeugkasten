@@ -146,3 +146,149 @@ a.tile:focus-visible { outline: 4px solid var(--navy); outline-offset: 3px; }
 
 /* Label right below the name, e.g. "Version Schweiz" */
 .text em.version { margin-top: 0; }
+
+/* ---------- Copy sheet: picking tiles ---------- */
+
+.sheet-start { padding-top: 24px; text-align: center; }
+
+.sheet-start button, .pick-bar button, .sheet-tools button {
+  min-height: 48px;
+  padding: 8px 20px;
+  border: 3px solid var(--box-blue);
+  border-radius: 24px;
+  background: #fff;
+  color: var(--navy);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sheet-start button:hover, .pick-bar button:hover, .sheet-tools button:hover { border-color: var(--navy); }
+.sheet-start button:focus-visible, .pick-bar button:focus-visible, .sheet-tools button:focus-visible {
+  outline: 4px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.pick-bar .create, .sheet-tools .print { background: var(--box-blue); color: #fff; }
+.pick-bar .create:disabled { border-color: #dbe3ec; background: #dbe3ec; color: #54657f; cursor: default; }
+
+.pick-bar {
+  position: sticky;
+  z-index: 2;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+  border: 3px solid var(--pale-edge);
+  border-bottom: 0;
+  border-radius: 24px 24px 0 0;
+  background: #fff;
+}
+
+.pick-bar .count { width: 100%; font-weight: 600; text-align: center; }
+
+.tiles > li { position: relative; }
+.pick { display: none; }
+.picking .pick { position: absolute; inset: 0; display: block; border-radius: 24px; cursor: pointer; }
+
+.pick input {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  border: 3px solid var(--navy);
+  border-radius: 12px;
+  appearance: none;
+  background: #fff;
+  cursor: pointer;
+}
+
+.pick input:checked {
+  background: var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l5 5L19.5 7' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100%;
+}
+
+.pick:has(input:checked) { box-shadow: inset 0 0 0 5px var(--navy); }
+.pick:has(input:focus-visible) { outline: 4px solid var(--blue); outline-offset: 3px; }
+.pick input:focus-visible { outline: none; }
+.picking .no-link { opacity: 0.45; }
+
+/* ---------- Copy sheet: the pages ---------- */
+
+.pick-bar[hidden], .sheet-start[hidden], .sheet[hidden] { display: none; }
+.sheet-open > header, .sheet-open > main { display: none; }
+
+.sheet-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px 16px;
+}
+
+.page {
+  width: min(210mm, 100% - 32px);
+  margin: 0 auto 24px;
+  padding: clamp(12px, 3vw, 12mm);
+  border: 1px solid #b9c4d1;
+  background: #fff;
+  color: #000;
+}
+
+.page .banner { display: block; width: auto; max-width: 100%; height: auto; max-height: 26mm; margin: 0 auto 4mm; }
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4mm;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Plain white with a dark line: stays clear on a black-and-white copier and is easy to cut out. */
+.card {
+  display: grid;
+  grid-template-columns: 28mm 34mm;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  justify-content: space-evenly;
+  height: 52mm;
+  padding: 2.5mm 2mm 2mm;
+  border: 0.4mm solid #444;
+  border-radius: 3mm;
+  text-align: center;
+}
+
+.card .name, .card .address { grid-column: 1 / -1; }
+.card .name { font-size: 13pt; line-height: 1.15; }
+.card .version { font-size: 10pt; font-weight: 600; white-space: nowrap; }
+.card .icon { display: block; width: 28mm; height: 28mm; border-radius: 4mm; }
+.card .qr svg { display: block; width: 34mm; height: 34mm; }
+.card .address { font-size: 8.5pt; line-height: 1.2; white-space: nowrap; }
+
+/* Picture beside the text: the tick goes to the picture so it never covers the name. */
+@media (max-width: 1000px) {
+  .pick input { right: auto; left: 8px; top: 8px; width: 36px; height: 36px; }
+}
+
+@media screen and (max-width: 700px) {
+  .cards { grid-template-columns: 1fr; }
+  .pick-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 10px; }
+  .pick-bar .count { grid-column: 1 / -1; }
+  .pick-bar button { min-height: 44px; padding: 4px 8px; font-size: 0.95rem; line-height: 1.15; }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+  .sheet-tools { display: none; }
+  /* The small side padding keeps the outer card lines from being cut off. */
+  .page { width: auto; margin: 0; padding: 0 0.5mm; border: 0; break-after: page; }
+  .page:last-child { break-after: auto; }
+}

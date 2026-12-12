@@ -6,7 +6,7 @@
   <title>Digitaler Werkzeugkasten für Sonderschule und Integration</title>
   <meta name="description" content="Apps für Sonderschule und Integration: Uhrzeit lernen, mit Bildkarten kommunizieren, Gesagtes in Bildern zeigen.">
   <meta name="theme-color" content="#ffffff">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
   <header>
@@ -25,6 +25,10 @@
       <button type="button" data-area="strukturierung" aria-pressed="false">Strukturierung</button>
       <button type="button" data-area="sprache" aria-pressed="false">Sprache</button>
       <button type="button" data-area="mathematik" aria-pressed="false">Mathematik</button>
+    </div>
+
+    <div class="sheet-start" hidden>
+      <button type="button">Kopiervorlage mit QR&#8209;Codes erstellen</button>
     </div>
 
     <!-- To add a tool, copy one <li> block and change the link, picture, name, text and shown address.
@@ -144,7 +148,24 @@
         </a>
       </li>
     </ul>
+
+    <!-- Copy sheet: selection bar and printable pages, filled by js/copy-sheet.js -->
+    <div class="pick-bar" role="group" aria-label="Auswahl für die Kopiervorlage" hidden>
+      <span class="count" aria-live="polite"></span>
+      <button type="button" class="all">Alle auswählen</button>
+      <button type="button" class="none">Auswahl leeren</button>
+      <button type="button" class="cancel">Abbrechen</button>
+      <button type="button" class="create">Kopiervorlage erstellen</button>
+    </div>
   </main>
+
+  <section class="sheet" aria-label="Kopiervorlage" hidden>
+    <div class="sheet-tools">
+      <button type="button" class="back">Zurück zur Auswahl</button>
+      <button type="button" class="print">Drucken oder als PDF speichern</button>
+    </div>
+    <div class="pages"></div>
+  </section>
 
   <script>
     const filter = document.querySelector('.filter');
@@ -160,5 +181,7 @@
     });
     filter.hidden = false;
   </script>
+  <script src="js/qrcode.js"></script>
+  <script src="js/copy-sheet.js?v=1"></script>
 </body>
 </html>
