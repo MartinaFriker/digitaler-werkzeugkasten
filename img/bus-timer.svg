@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <rect width="192" height="192" fill="#8fbf45"/>
+  <!-- Strap -->
+  <path d="M70 0h52l6 46H64zM64 146h64l-6 46H70z" fill="#12326b"/>
+  <!-- Watch case with side button -->
+  <rect x="152" y="82" width="12" height="28" rx="5" fill="#12326b"/>
+  <circle cx="96" cy="96" r="62" fill="#12326b"/>
+  <circle cx="96" cy="96" r="51" fill="#fff"/>
+  <!-- Bus -->
+  <rect x="60" y="72" width="72" height="44" rx="8" fill="#ffc93c"/>
+  <path d="M67 80h15v15H67zM87 80h15v15H87zM107 80h18v15h-18z" fill="#12326b"/>
+  <circle cx="77" cy="117" r="8" fill="#12326b"/>
+  <circle cx="115" cy="117" r="8" fill="#12326b"/>
+  <circle cx="77" cy="117" r="3" fill="#fff"/>
+  <circle cx="115" cy="117" r="3" fill="#fff"/>
+</svg>
