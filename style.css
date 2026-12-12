@@ -96,6 +96,16 @@ h1 img { display: block; width: 100%; height: auto; }
 
 .text strong { font-size: 1.4rem; line-height: 1.2; }
 
+.text .url {
+  margin-top: auto;
+  padding-top: 6px;
+  color: var(--box-blue);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
 .text em {
   align-self: flex-start;
   margin-top: auto;
@@ -120,6 +130,7 @@ a.tile:focus-visible { outline: 4px solid var(--navy); outline-offset: 3px; }
   .tile img { flex: none; width: 104px; margin-left: 16px; border-radius: 18px; }
   .text { padding: 16px; }
   .text em { margin-top: 4px; }
+  .text .url { margin-top: 0; padding-top: 2px; }
 }
 
 /* Phone: one tile per row */
@@ -129,3 +140,6 @@ a.tile:focus-visible { outline: 4px solid var(--navy); outline-offset: 3px; }
   .filter { padding-top: 20px; }
   .tiles { grid-template-columns: 1fr; gap: 16px; padding-top: 20px; }
 }
+
+/* Break long addresses only after the slash, never at a hyphen. */
+.url .path { white-space: nowrap; }
