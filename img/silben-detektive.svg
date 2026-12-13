@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <rect width="192" height="192" fill="#fae6a0"/>
+  <!-- Word card: syllable gap, then the rest of the word -->
+  <rect x="22" y="52" width="148" height="62" rx="14" fill="#fff"/>
+  <rect x="34" y="66" width="46" height="34" rx="8" fill="#fff" stroke="#3f87cf" stroke-width="5" stroke-dasharray="9 7"/>
+  <rect x="90" y="76" width="68" height="14" rx="7" fill="#12326b"/>
+  <!-- Magnifying glass over the gap -->
+  <path d="M92 124l36 36" stroke="#12326b" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="66" cy="96" r="38" fill="#cfe4fb" stroke="#12326b" stroke-width="10"/>
+  <rect x="45" y="83" width="42" height="26" rx="7" fill="#8fbf45"/>
+</svg>

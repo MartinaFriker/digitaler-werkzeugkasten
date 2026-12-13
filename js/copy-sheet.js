@@ -96,7 +96,7 @@
       const page = element('div', 'page');
       const cards = element('ul', 'cards');
       cards.append(...list.slice(i, i + PER_PAGE).map(card));
-      page.append(picture('img/titelbild.webp', 'banner', pageTitle), cards);
+      page.append(picture('img/titelbild-werkzeugbox.webp', 'banner', pageTitle), cards);
       pages.append(page);
     }
   }
@@ -105,7 +105,7 @@
     if (on) buildPages();
     document.body.classList.toggle('sheet-open', on);
     sheet.hidden = !on;
-    document.title = on ? 'Kopiervorlage Digitaler Werkzeugkasten' : pageTitle;
+    document.title = on ? 'Kopiervorlage Digitale Werkzeugbox' : pageTitle;
     window.scrollTo(0, 0);
   }
 

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <rect width="192" height="192" fill="#dbe9c4"/>
+  <!-- Measuring jug -->
+  <path d="M128 66h14q20 0 20 20v22q0 20-20 20h-14" fill="none" stroke="#12326b" stroke-width="10"/>
+  <path d="M34 40h98l-6 112q-1 10-11 10H59q-10 0-11-10z" fill="#fff"/>
+  <path d="M39.5 86h90l-3.6 66q-1 10-11 10H59q-10 0-11-10z" fill="#3f87cf"/>
+  <path d="M28 40h104l-6 112q-1 10-11 10H59q-10 0-11-10l-6-96z" fill="none" stroke="#12326b" stroke-width="8" stroke-linejoin="round"/>
+  <g stroke="#12326b" stroke-width="6" stroke-linecap="round">
+    <path d="M122 66h-24M120 86h-14M119 106h-24M118 126h-14M117 144h-24" />
+  </g>
+</svg>
