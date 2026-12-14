@@ -222,7 +222,7 @@ a.tile:focus-visible { outline: 4px solid var(--navy); outline-offset: 3px; }
 /* ---------- Copy sheet: the pages ---------- */
 
 .pick-bar[hidden], .sheet-start[hidden], .sheet[hidden] { display: none; }
-.sheet-open > header, .sheet-open > main { display: none; }
+.sheet-open > header, .sheet-open > main, .sheet-open > footer { display: none; }
 
 .sheet-tools {
   display: flex;
@@ -298,3 +298,17 @@ a.tile:focus-visible { outline: 4px solid var(--navy); outline-offset: 3px; }
   .page { width: auto; height: auto; margin: 0; padding: 0 0.5mm; outline: 0; break-after: page; }
   .page:last-child { break-after: auto; }
 }
+
+/* ---------- Footer and legal page ---------- */
+
+footer { padding: 0 16px 40px; text-align: center; }
+footer a, .legal a { color: #245c99; text-underline-offset: 3px; }
+footer a { display: inline-block; padding: 10px; }
+
+.legal { max-width: 760px; padding-top: 24px; padding-bottom: 56px; overflow-wrap: break-word; }
+.legal h1 { font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: 1.2; }
+.legal h2 { margin: 44px 0 8px; font-size: 1.5rem; }
+.legal h3 { margin: 26px 0 4px; font-size: 1.15rem; }
+.legal p, .legal ul { margin: 8px 0; }
+.legal address { margin: 12px 0; padding: 14px 18px; border-radius: 16px; background: var(--pale); font-style: normal; }
+.legal .date { margin-top: 40px; font-size: 0.95rem; }
