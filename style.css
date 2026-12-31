@@ -25,10 +25,40 @@ header, main {
 h1 { margin: 0; }
 h1 img { display: block; width: 100%; height: auto; }
 
+/* Index tabs: the chosen one has the colour of the bar below and joins it. */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-top: 28px;
+}
+
+.tabs[hidden] { display: none; }
+
+.tabs button {
+  min-height: 60px;
+  padding: 8px 10px;
+  border: 3px solid var(--pale-edge);
+  border-bottom: 0;
+  border-radius: 18px 18px 0 0;
+  background: var(--pale);
+  color: var(--navy);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.tabs button:hover { border-color: var(--blue); }
+.tabs button[aria-selected="true"] { border-color: var(--box-blue); background: var(--box-blue); color: #fff; box-shadow: 0 1px var(--box-blue); }
+.tabs button:focus-visible { outline: 4px solid var(--navy); outline-offset: 2px; }
+
+.soon { margin: 0; padding: 80px 0; font-size: 1.2rem; text-align: center; }
+
 .intro {
-  margin: 28px 0 0;
+  margin: 0;
   padding: 16px 24px;
-  border-radius: 20px;
+  border-radius: 0 0 20px 20px;
   background: var(--box-blue);
   color: #fff;
   font-size: clamp(1.2rem, 2.2vw, 1.5rem);
@@ -123,6 +153,7 @@ a.tile:focus-visible { outline: 4px solid var(--navy); outline-offset: 3px; }
 
 /* Tablet: two by two, with the picture beside the text */
 @media (max-width: 1000px) {
+  .tabs button { padding: 8px 4px; font-size: 1rem; }
   .filter { gap: 8px; }
   .filter button { padding: 6px 14px; font-size: 1rem; }
   .tiles { grid-template-columns: repeat(2, 1fr); gap: 20px; }
@@ -136,7 +167,10 @@ a.tile:focus-visible { outline: 4px solid var(--navy); outline-offset: 3px; }
 /* Phone: one tile per row */
 @media (max-width: 700px) {
   header { padding: 8px 0 0; }
-  .intro { margin: 20px 16px 0; padding: 14px 16px; }
+  /* All five stay visible, in rows as wide as their names need */
+  .tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 20px; }
+  .tabs button { flex: 1 1 auto; min-height: 46px; padding: 6px 10px; border-radius: 14px 14px 0 0; }
+  .intro { padding: 14px 16px; }
   .filter { padding-top: 56px; }
   .tiles { grid-template-columns: 1fr; gap: 16px; padding-top: 28px; }
 }
