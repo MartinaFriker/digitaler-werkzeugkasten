@@ -25,7 +25,7 @@ header, main {
 h1 { margin: 0; }
 h1 img { display: block; width: 100%; height: auto; }
 
-/* Index tabs: the chosen one has the colour of the bar below and joins it. */
+/* Index tabs: the chosen one has the colour of the bar, which stands apart below. */
 .tabs {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -44,8 +44,7 @@ h1 img { display: block; width: 100%; height: auto; }
   min-height: 60px;
   padding: 10px 10px 8px;
   border: 3px solid var(--pale-edge);
-  border-bottom: 0;
-  border-radius: 18px 18px 0 0;
+  border-radius: 18px 18px 4px 4px;
   background: var(--tab);
   color: var(--navy);
   font: inherit;
@@ -67,15 +66,15 @@ h1 img { display: block; width: 100%; height: auto; }
 }
 
 .tabs button:hover { border-color: var(--blue); }
-.tabs button[aria-selected="true"] { --tab: var(--box-blue); border-color: var(--box-blue); color: #fff; box-shadow: 0 1px var(--box-blue); }
+.tabs button[aria-selected="true"] { --tab: var(--box-blue); border-color: var(--box-blue); color: #fff; }
 .tabs button:focus-visible { outline: 4px solid var(--navy); outline-offset: 2px; }
 
 .soon { margin: 0; padding: 80px 0; font-size: 1.2rem; text-align: center; }
 
 .intro {
-  margin: 0;
+  margin: 24px 0 0;
   padding: 16px 24px;
-  border-radius: 0 0 20px 20px;
+  border-radius: 20px;
   background: var(--box-blue);
   color: #fff;
   font-size: clamp(1.2rem, 2.2vw, 1.5rem);
@@ -189,10 +188,10 @@ a.tile:focus-visible { outline: 4px solid var(--navy); outline-offset: 3px; }
   header { padding: 8px 0 0; }
   /* All five stay visible, in rows as wide as their names need */
   .tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 20px; }
-  .tabs button { flex: 1 1 auto; flex-direction: row; justify-content: center; gap: 8px; min-height: 48px; padding: 6px 8px; border-radius: 14px 14px 0 0; }
+  .tabs button { flex: 1 1 auto; flex-direction: row; justify-content: center; gap: 8px; min-height: 48px; padding: 6px 8px; border-radius: 14px 14px 4px 4px; }
   .tabs span { margin: 0; }
   .tabs svg { width: 30px; height: 30px; }
-  .intro { padding: 14px 16px; }
+  .intro { margin-top: 20px; padding: 14px 16px; }
   .filter { padding-top: 56px; }
   .tiles { grid-template-columns: 1fr; gap: 16px; padding-top: 28px; }
 }
