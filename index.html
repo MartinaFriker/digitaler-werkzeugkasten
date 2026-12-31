@@ -6,7 +6,7 @@
   <title>Digitale Werkzeugbox für Sonderschule und Integration</title>
   <meta name="description" content="Apps für Sonderschule und Integration: Uhrzeit lernen, mit Bildkarten kommunizieren, Gesagtes in Bildern zeigen.">
   <meta name="theme-color" content="#ffffff">
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
   <header>
@@ -19,11 +19,26 @@
   <main>
     <!-- Index tabs, switched by js/tabs.js. Each tab belongs to the <section> named in aria-controls. -->
     <div class="tabs" role="tablist" aria-label="Bereiche" hidden>
-      <button type="button" role="tab" id="tab-ueben" aria-controls="panel-ueben" aria-selected="true">Lernen / Üben</button>
-      <button type="button" role="tab" id="tab-assistiv" aria-controls="panel-assistiv" aria-selected="false">Assistive Technologien</button>
-      <button type="button" role="tab" id="tab-uk" aria-controls="panel-uk" aria-selected="false">Unterstützte Kommunikation</button>
-      <button type="button" role="tab" id="tab-strukturierung" aria-controls="panel-strukturierung" aria-selected="false">Strukturierung</button>
-      <button type="button" role="tab" id="tab-organisation" aria-controls="panel-organisation" aria-selected="false">Organisation</button>
+      <button type="button" role="tab" id="tab-ueben" aria-controls="panel-ueben" aria-selected="true">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40l3-11L31 9a4 4 0 0 1 6 0l2 2a4 4 0 0 1 0 6L19 37z"/><path d="M27 13l8 8M11 29l8 8"/></svg>
+        <span>Lernen / Üben</span>
+      </button>
+      <button type="button" role="tab" id="tab-assistiv" aria-controls="panel-assistiv" aria-selected="false">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="13" cy="28" r="8.5"/><circle cx="35" cy="28" r="8.5"/><path d="M21.5 27q2.5-3 5 0M4.5 27L8 14q1-3 4-3M43.5 27L40 14q-1-3-4-3"/></svg>
+        <span>Assistive Technologien</span>
+      </button>
+      <button type="button" role="tab" id="tab-uk" aria-controls="panel-uk" aria-selected="false">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 8h26a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H23l-10 8v-8h-2a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z"/><path d="M14 18h20M14 25h13"/></svg>
+        <span>Unterstützte Kommunikation</span>
+      </button>
+      <button type="button" role="tab" id="tab-strukturierung" aria-controls="panel-strukturierung" aria-selected="false">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><g fill="currentColor" stroke="none" font-family="system-ui, sans-serif" font-size="14" font-weight="700"><text x="3" y="15">1.</text><text x="3" y="30">2.</text><text x="3" y="45">3.</text></g><path d="M20 10q3.25-5 6.5 0t6.5 0t6.5 0t5 -1M20 25q3.25-5 6.5 0t6.5 0t6.5 0t5 -1M20 40q3.25-5 6.5 0t6.5 0t6.5 0t5 -1"/></svg>
+        <span>Strukturierung</span>
+      </button>
+      <button type="button" role="tab" id="tab-organisation" aria-controls="panel-organisation" aria-selected="false">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="11" r="7"/><path d="M8 36v-5a10 10 0 0 1 10-9h12a10 10 0 0 1 10 9v5"/><path d="M14 41l0-11a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v11z" fill="var(--tab)"/><path d="M4 42h40"/><circle cx="24" cy="35" r="1.5" fill="currentColor" stroke="none"/></svg>
+        <span>Organisation</span>
+      </button>
     </div>
 
     <section id="panel-ueben" role="tabpanel" aria-labelledby="tab-ueben">
