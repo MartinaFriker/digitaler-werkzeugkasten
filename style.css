@@ -103,6 +103,9 @@ h1 img { display: block; width: 100%; height: auto; }
   list-style: none;
 }
 
+/* Tabs without a filter: tiles follow the bar directly */
+.intro + .tiles { padding-top: 56px; }
+
 .tile {
   display: flex;
   flex-direction: column;

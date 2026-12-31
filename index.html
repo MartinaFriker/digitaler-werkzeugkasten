@@ -6,7 +6,7 @@
   <title>Digitale Werkzeugbox für Sonderschule und Integration</title>
   <meta name="description" content="Apps für Sonderschule und Integration: Uhrzeit lernen, mit Bildkarten kommunizieren, Gesagtes in Bildern zeigen.">
   <meta name="theme-color" content="#ffffff">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
   <header>
@@ -32,8 +32,6 @@
       <!-- Shown by the script below; without JavaScript all tiles stay visible. -->
       <div class="filter" role="group" aria-label="Apps nach Bereich filtern" hidden>
         <button type="button" data-area="" aria-pressed="true">Alle</button>
-        <button type="button" data-area="uk" aria-pressed="false">Unterstützte Kommunikation</button>
-        <button type="button" data-area="strukturierung" aria-pressed="false">Strukturierung</button>
         <button type="button" data-area="sprache" aria-pressed="false">Sprache</button>
         <button type="button" data-area="mathematik" aria-pressed="false">Mathematik</button>
       </div>
@@ -43,60 +41,9 @@
       </div>
 
       <!-- To add a tool, copy one <li> block and change the link, picture, name, text and shown address.
-           data-areas lists the filter areas, separated by spaces: mathematik uk strukturierung sprache
-           Tiles are ordered by area: uk, strukturierung, sprache, mathematik. -->
+           Only in this tab: data-areas lists the filter areas, separated by spaces: sprache mathematik
+           A tool that belongs to several tabs has its <li> block in each of them. -->
       <ul class="tiles">
-        <li data-areas="uk">
-          <a class="tile" href="/sprechbrett/" target="_blank" rel="noopener">
-            <img src="img/sprechbrett.png" width="256" height="256" alt="">
-            <span class="text">
-              <strong>Sprechbrett</strong>
-              <span>Bildkarten auf Satzstreifen legen, Satz sprechen.</span>
-              <span class="url">diklusion-werkzeugbox.ch/<wbr><span class="path">sprechbrett</span></span>
-            </span>
-          </a>
-        </li>
-        <li data-areas="uk">
-          <a class="tile" href="https://symbole.urff.app/" target="_blank" rel="noopener">
-            <img src="img/bildwort.svg" width="256" height="256" alt="">
-            <span class="text">
-              <strong>BildWort</strong>
-              <span>Frei verwendbare Symbole für Kommunikation, Alltag, Küche und Schule.</span>
-              <span class="url">symbole.urff.app</span>
-            </span>
-          </a>
-        </li>
-        <li data-areas="uk strukturierung">
-          <a class="tile" href="/gesagt-gezeigt/" target="_blank" rel="noopener">
-            <img src="img/gesagt-gezeigt.png" width="256" height="256" alt="">
-            <span class="text">
-              <strong>Gesagt – gezeigt</strong>
-              <span>Einen Satz sprechen oder tippen, die App zeigt ihn in Bildern.</span>
-              <span class="url">diklusion-werkzeugbox.ch/<wbr><span class="path">gesagt-gezeigt</span></span>
-            </span>
-          </a>
-        </li>
-        <li data-areas="uk strukturierung">
-          <a class="tile" href="https://bildrezepte.urff.app/" target="_blank" rel="noopener">
-            <img src="img/bildrezepte.svg" width="256" height="256" alt="">
-            <span class="text">
-              <strong>Bildrezepte</strong>
-              <span>Aus einem Foto, einer Internetseite oder einem Text ein Rezept in Bildern erstellen.</span>
-              <span class="url">bildrezepte.urff.app</span>
-            </span>
-          </a>
-        </li>
-        <li data-areas="strukturierung">
-          <!-- No public address yet. Once there is one: change <div> to <a href="..."> and remove the note. -->
-          <div class="tile">
-            <img src="img/bus-timer.svg" width="256" height="256" alt="">
-            <span class="text">
-              <strong>Smartwatch Busfahren</strong>
-              <span>Der Bus-Timer auf der Garmin-Uhr zeigt, wie lange es noch dauert, bis der Bus kommt.</span>
-              <em>Link folgt</em>
-            </span>
-          </div>
-        </li>
         <li data-areas="sprache">
           <a class="tile" href="/vocal-race/" target="_blank" rel="noopener">
             <img src="img/vokal-rennen.png" width="256" height="256" alt="">
@@ -207,12 +154,85 @@
 
     <section id="panel-uk" role="tabpanel" aria-labelledby="tab-uk" hidden>
       <p class="intro">Unterstützte Kommunikation</p>
-      <p class="soon">Inhalt folgt</p>
+      <ul class="tiles">
+        <li>
+          <a class="tile" href="/sprechbrett/" target="_blank" rel="noopener">
+            <img src="img/sprechbrett.png" width="256" height="256" alt="">
+            <span class="text">
+              <strong>Sprechbrett</strong>
+              <span>Bildkarten auf Satzstreifen legen, Satz sprechen.</span>
+              <span class="url">diklusion-werkzeugbox.ch/<wbr><span class="path">sprechbrett</span></span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="tile" href="https://symbole.urff.app/" target="_blank" rel="noopener">
+            <img src="img/bildwort.svg" width="256" height="256" alt="">
+            <span class="text">
+              <strong>BildWort</strong>
+              <span>Frei verwendbare Symbole für Kommunikation, Alltag, Küche und Schule.</span>
+              <span class="url">symbole.urff.app</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="tile" href="/gesagt-gezeigt/" target="_blank" rel="noopener">
+            <img src="img/gesagt-gezeigt.png" width="256" height="256" alt="">
+            <span class="text">
+              <strong>Gesagt – gezeigt</strong>
+              <span>Einen Satz sprechen oder tippen, die App zeigt ihn in Bildern.</span>
+              <span class="url">diklusion-werkzeugbox.ch/<wbr><span class="path">gesagt-gezeigt</span></span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="tile" href="https://bildrezepte.urff.app/" target="_blank" rel="noopener">
+            <img src="img/bildrezepte.svg" width="256" height="256" alt="">
+            <span class="text">
+              <strong>Bildrezepte</strong>
+              <span>Aus einem Foto, einer Internetseite oder einem Text ein Rezept in Bildern erstellen.</span>
+              <span class="url">bildrezepte.urff.app</span>
+            </span>
+          </a>
+        </li>
+      </ul>
     </section>
 
     <section id="panel-strukturierung" role="tabpanel" aria-labelledby="tab-strukturierung" hidden>
       <p class="intro">Strukturierung</p>
-      <p class="soon">Inhalt folgt</p>
+      <ul class="tiles">
+        <li>
+          <a class="tile" href="/gesagt-gezeigt/" target="_blank" rel="noopener">
+            <img src="img/gesagt-gezeigt.png" width="256" height="256" alt="">
+            <span class="text">
+              <strong>Gesagt – gezeigt</strong>
+              <span>Einen Satz sprechen oder tippen, die App zeigt ihn in Bildern.</span>
+              <span class="url">diklusion-werkzeugbox.ch/<wbr><span class="path">gesagt-gezeigt</span></span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="tile" href="https://bildrezepte.urff.app/" target="_blank" rel="noopener">
+            <img src="img/bildrezepte.svg" width="256" height="256" alt="">
+            <span class="text">
+              <strong>Bildrezepte</strong>
+              <span>Aus einem Foto, einer Internetseite oder einem Text ein Rezept in Bildern erstellen.</span>
+              <span class="url">bildrezepte.urff.app</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <!-- No public address yet. Once there is one: change <div> to <a href="..."> and remove the note. -->
+          <div class="tile">
+            <img src="img/bus-timer.svg" width="256" height="256" alt="">
+            <span class="text">
+              <strong>Smartwatch Busfahren</strong>
+              <span>Der Bus-Timer auf der Garmin-Uhr zeigt, wie lange es noch dauert, bis der Bus kommt.</span>
+              <em>Link folgt</em>
+            </span>
+          </div>
+        </li>
+      </ul>
     </section>
 
     <section id="panel-organisation" role="tabpanel" aria-labelledby="tab-organisation" hidden>
@@ -234,7 +254,7 @@
   <script>
     const filter = document.querySelector('.filter');
     const buttons = [...filter.querySelectorAll('button')];
-    const items = [...document.querySelectorAll('.tiles > li')];
+    const items = [...document.querySelectorAll('#panel-ueben .tiles > li')];
 
     filter.addEventListener('click', (event) => {
       const chosen = event.target.closest('button');
@@ -247,6 +267,6 @@
   </script>
   <script src="js/tabs.js"></script>
   <script src="js/qrcode.js"></script>
-  <script src="js/copy-sheet.js?v=3"></script>
+  <script src="js/copy-sheet.js?v=4"></script>
 </body>
 </html>

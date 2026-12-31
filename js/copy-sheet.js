@@ -1,5 +1,5 @@
 // Copy sheet ("Kopiervorlage"): pick tiles, then print them with picture, name and QR code.
-// Everything is read from the tiles in index.html, so a new tile needs no extra work here.
+// Only for the first tab. Everything is read from its tiles in index.html, so a new tile needs no extra work here.
 (() => {
   // QR codes always lead to the public address, also when the page is opened locally.
   const SITE = 'https://diklusion-werkzeugbox.ch/';
@@ -17,7 +17,7 @@
   // One invisible-until-needed checkbox per tile. The label covers the whole tile,
   // so in pick mode a click selects the tile instead of opening the app.
   const picks = [];
-  for (const item of document.querySelectorAll('.tiles > li')) {
+  for (const item of document.querySelectorAll('#panel-ueben .tiles > li')) {
     const link = item.querySelector('a.tile');
     if (!link) {
       item.classList.add('no-link'); // nothing to make a QR code from
@@ -113,7 +113,7 @@
     setPicking(true);
     picks.find((pick) => !pick.item.hidden)?.box.focus({ preventScroll: true });
   });
-  $('.tiles').addEventListener('change', updateCount);
+  $('#panel-ueben .tiles').addEventListener('change', updateCount);
   // "Alle auswählen" follows the area filter; "Auswahl leeren" also clears tiles the filter hides.
   bar.querySelector('.all').addEventListener('click', () => {
     for (const pick of picks) if (!pick.item.hidden) pick.box.checked = true;
