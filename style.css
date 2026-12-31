@@ -83,12 +83,22 @@ h1 img { display: block; width: 100%; height: auto; }
   text-wrap: balance;
 }
 
+/* Copy sheet on the left, filter beside it */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding-top: 80px;
+}
+
 .filter {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 10px;
-  padding-top: 80px;
+  margin-left: auto;
 }
 
 .filter[hidden] { display: none; }
@@ -96,7 +106,7 @@ h1 img { display: block; width: 100%; height: auto; }
 .filter button {
   min-height: 48px;
   padding: 8px 20px;
-  border: 3px solid #a9cbf0;
+  border: 3px solid var(--blue);
   border-radius: 24px;
   background: #fff;
   color: var(--navy);
@@ -105,27 +115,37 @@ h1 img { display: block; width: 100%; height: auto; }
   cursor: pointer;
 }
 
-.filter button:hover { border-color: var(--blue); }
+.filter button:hover { border-color: var(--navy); }
 .filter button[aria-pressed="true"] { border-color: var(--navy); background: var(--navy); color: #fff; }
 .filter button:focus-visible { outline: 4px solid var(--blue); outline-offset: 3px; }
 
 .tiles {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  column-gap: 24px;
   max-width: 900px;
   margin: 0 auto;
-  padding: 40px 0 56px;
+  padding: 40px 0 32px;
   list-style: none;
 }
 
 /* Tabs without a filter: tiles follow the bar directly */
 .intro + .tiles { padding-top: 56px; }
 
+/* Name, picture, text. The tiles of one row share these three rows, so their pictures line up. */
+.tiles > li {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  margin-bottom: 24px;
+}
+
+.tiles > li[hidden] { display: none; }
+
 .tile {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+  display: grid;
+  grid-area: 1 / 1 / -1 / -1;
+  grid-template-rows: subgrid;
   overflow: hidden;
   border: 3px solid var(--pale-edge);
   border-radius: 24px;
@@ -136,54 +156,81 @@ h1 img { display: block; width: 100%; height: auto; }
 
 .tile img { display: block; width: 100%; height: auto; }
 
-.text {
+.tile-name {
   display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 6px;
-  padding: 18px 20px 22px;
+  flex-wrap: wrap;
+  align-content: start;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 14px 18px 12px;
 }
 
-.text strong { font-size: 1.4rem; line-height: 1.2; }
+.tile-name h2 { margin: 0; font-size: 1.4rem; line-height: 1.2; }
+
+/* Label by the name, e.g. "Version Schweiz" */
+.tile-name em {
+  padding: 2px 12px;
+  border-radius: 8px;
+  background: var(--yellow);
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 18px 18px;
+}
 
 .text .url {
   margin-top: auto;
   padding-top: 6px;
   color: #245c99;
   font-size: 0.95rem;
+  font-style: italic;
   font-weight: 600;
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
 
-.text em {
-  align-self: flex-start;
-  margin-top: auto;
-  padding: 2px 12px;
-  border-radius: 8px;
-  background: var(--yellow);
-  font-style: normal;
-  font-weight: 600;
+.new-tab {
+  width: 1em;
+  height: 1em;
+  margin-left: 0.35em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -0.1em;
 }
+
+/* Only for screen readers */
+.hidden-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Nothing to open yet */
+.tile.no-link { border-style: dashed; background: #fff; }
+.tile.no-link img { opacity: 0.45; }
 
 a.tile:hover { border-color: var(--blue); }
 a.tile:active { background: var(--pale-edge); }
 a.tile:focus-visible { outline: 4px solid var(--navy); outline-offset: 3px; }
 
-/* Tablet: two by two, with the picture beside the text */
 @media (max-width: 1000px) {
   .tabs button { padding: 8px 4px; font-size: 1rem; }
+  .toolbar { gap: 14px; }
   .filter { gap: 8px; }
   .filter button { padding: 6px 14px; font-size: 1rem; }
-  .tiles { grid-template-columns: repeat(2, 1fr); gap: 20px; }
-  .tile { flex-direction: row; align-items: center; }
-  .tile img { flex: none; width: 104px; margin-left: 16px; border-radius: 18px; }
-  .text { padding: 16px; }
-  .text em { margin-top: 4px; }
-  .text .url { margin-top: 0; padding-top: 2px; font-size: 0.85rem; }
+  .tiles { column-gap: 16px; }
+  .tile-name { padding: 12px 14px 10px; }
+  .tile-name h2 { font-size: 1.2rem; }
+  .text { padding: 12px 14px 14px; font-size: 1.05rem; }
+  .text .url { font-size: 0.85rem; }
 }
 
-/* Phone: one tile per row */
+/* Phone: one tile per row, the text beside a small picture */
 @media (max-width: 700px) {
   header { padding: 8px 0 0; }
   /* All five stay visible, in rows as wide as their names need */
@@ -192,21 +239,54 @@ a.tile:focus-visible { outline: 4px solid var(--navy); outline-offset: 3px; }
   .tabs span { margin: 0; }
   .tabs svg { width: 30px; height: 30px; }
   .intro { margin-top: 20px; padding: 14px 16px; }
-  .filter { padding-top: 56px; }
-  .tiles { grid-template-columns: 1fr; gap: 16px; padding-top: 28px; }
+  .toolbar { padding-top: 56px; }
+  .filter { margin-left: 0; }
+  .tiles { grid-template-columns: 1fr; padding-top: 28px; }
+  .tiles > li { grid-row: auto; grid-template: auto 1fr / 120px 1fr; margin-bottom: 16px; }
+  .tile { grid-template-columns: subgrid; }
+  .tile-name { grid-column: 1 / -1; padding: 14px 16px 10px; }
+  .tile-name h2 { font-size: 1.4rem; }
+  .tile img { width: 104px; margin: 2px 0 16px 16px; border-radius: 18px; }
+  .text { padding: 0 16px 16px; }
 }
 
 /* Break long addresses only after the slash, never at a hyphen. */
 .url .path { white-space: nowrap; }
 
-/* Label right below the name, e.g. "Version Schweiz" */
-.text em.version { margin-top: 0; }
-
 /* ---------- Copy sheet: picking tiles ---------- */
 
-.sheet-start { padding-top: 24px; text-align: center; }
+/* A yellow, squarer button: clearly not one of the filters */
+.sheet-start button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 6px 18px 6px 12px;
+  border: 3px solid var(--navy);
+  border-radius: 12px;
+  background: var(--yellow);
+  color: var(--navy);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+}
 
-.sheet-start button, .pick-bar button, .sheet-tools button {
+.sheet-start svg {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sheet-start button:hover { background: #ffc545; }
+
+.pick-bar button, .sheet-tools button {
   min-height: 48px;
   padding: 8px 20px;
   border: 3px solid var(--box-blue);
@@ -218,7 +298,7 @@ a.tile:focus-visible { outline: 4px solid var(--navy); outline-offset: 3px; }
   cursor: pointer;
 }
 
-.sheet-start button:hover, .pick-bar button:hover, .sheet-tools button:hover { border-color: var(--navy); }
+.pick-bar button:hover, .sheet-tools button:hover { border-color: var(--navy); }
 .sheet-start button:focus-visible, .pick-bar button:focus-visible, .sheet-tools button:focus-visible {
   outline: 4px solid var(--blue);
   outline-offset: 3px;
@@ -247,23 +327,32 @@ a.tile:focus-visible { outline: 4px solid var(--navy); outline-offset: 3px; }
 
 .pick-bar .count { width: 100%; font-weight: 600; text-align: center; }
 
-.tiles > li { position: relative; }
+/* The label covers the whole tile; its tick sits in the corner of the picture, never on the name. */
 .pick { display: none; }
-.picking .pick { position: absolute; inset: 0; display: block; border-radius: 24px; cursor: pointer; }
+.picking .pick {
+  z-index: 1;
+  display: grid;
+  grid-area: 1 / 1 / -1 / -1;
+  grid-template-rows: subgrid;
+  border-radius: 24px;
+  cursor: pointer;
+}
 
 .pick input {
-  position: absolute;
-  top: 12px;
-  right: 12px;
+  grid-row: 2;
+  place-self: start end;
   width: 40px;
   height: 40px;
-  margin: 0;
+  margin: 12px;
   border: 3px solid var(--navy);
   border-radius: 12px;
   appearance: none;
   background: #fff;
   cursor: pointer;
 }
+
+/* Keyboard focus never ends up behind the bar at the bottom. */
+html:has(.picking) { scroll-padding-bottom: 200px; }
 
 .pick input:checked {
   background: var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l5 5L19.5 7' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100%;
@@ -272,7 +361,7 @@ a.tile:focus-visible { outline: 4px solid var(--navy); outline-offset: 3px; }
 .pick:has(input:checked) { box-shadow: inset 0 0 0 5px var(--navy); }
 .pick:has(input:focus-visible) { outline: 4px solid var(--blue); outline-offset: 3px; }
 .pick input:focus-visible { outline: none; }
-.picking .no-link { opacity: 0.45; }
+.picking .tile.no-link { opacity: 0.45; }
 
 /* ---------- Copy sheet: the pages ---------- */
 
@@ -282,10 +371,13 @@ a.tile:focus-visible { outline: 4px solid var(--navy); outline-offset: 3px; }
 .sheet-tools {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
   gap: 10px;
   padding: 24px 16px;
 }
+
+.sheet-tools h2 { width: 100%; margin: 0; font-size: 1.5rem; text-align: center; outline: none; }
 
 /* Always an A4 portrait sheet, scaled down on small screens.
    Sizes on the sheet follow its width (--mm = 1 mm at full size), because browsers print
@@ -335,12 +427,9 @@ a.tile:focus-visible { outline: 4px solid var(--navy); outline-offset: 3px; }
 .card .qr svg { display: block; width: calc(37 * var(--mm)); height: calc(37 * var(--mm)); }
 .card .address { font-size: calc(3 * var(--mm)); line-height: 1.2; white-space: nowrap; }
 
-/* Picture beside the text: the tick goes to the picture so it never covers the name. */
-@media (max-width: 1000px) {
-  .pick input { right: auto; left: 8px; top: 8px; width: 36px; height: 36px; }
-}
-
 @media screen and (max-width: 700px) {
+  .picking .pick { grid-template-columns: subgrid; }
+  .pick input { grid-column: 1; place-self: start; width: 36px; height: 36px; margin: 8px 0 0 22px; }
   .pick-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 10px; }
   .pick-bar .count { grid-column: 1 / -1; }
   .pick-bar button { min-height: 44px; padding: 4px 8px; font-size: 0.95rem; line-height: 1.15; }

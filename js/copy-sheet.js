@@ -1,9 +1,12 @@
 // Copy sheet ("Kopiervorlage"): pick tiles, then print them with picture, name and QR code.
+// The finished sheet opens in a new tab as this same page with /#vorlage=key,key,…
+// The selection itself is kept in the history entry, so it survives a reload without storing anything.
 // Only for the first tab. Everything is read from its tiles in index.html, so a new tile needs no extra work here.
 (() => {
   // QR codes always lead to the public address, also when the page is opened locally.
   const SITE = 'https://diklusion-werkzeugbox.ch/';
   const PER_PAGE = 8; // 2 columns x 4 rows on A4
+  const SHEET_HASH = '#vorlage=';
 
   const $ = (selector) => document.querySelector(selector);
   const start = $('.sheet-start');
@@ -20,11 +23,10 @@
   for (const item of document.querySelectorAll('#panel-ueben .tiles > li')) {
     const link = item.querySelector('a.tile');
     if (!link) {
-      item.classList.add('no-link'); // nothing to make a QR code from
-      continue;
+      continue; // nothing to make a QR code from
     }
-    const name = item.querySelector('strong').textContent;
-    const version = item.querySelector('.version')?.textContent ?? '';
+    const name = item.querySelector('h2').textContent;
+    const version = item.querySelector('.tile-name em')?.textContent ?? '';
     const box = document.createElement('input');
     box.type = 'checkbox';
     box.autocomplete = 'off';
@@ -33,9 +35,10 @@
     label.className = 'pick';
     label.append(box);
     item.append(label);
+    const url = new URL(link.getAttribute('href'), SITE).href;
     picks.push({
-      item, link, box, name, version,
-      url: new URL(link.getAttribute('href'), SITE).href,
+      item, link, box, name, version, url,
+      key: url.replace(/\/$/, '').split('/').pop(), // e.g. "vocal-race"
       picture: item.querySelector('img').getAttribute('src'),
     });
   }
@@ -43,9 +46,25 @@
   const chosen = () => picks.filter((pick) => pick.box.checked);
 
   function updateCount() {
-    const n = chosen().length;
-    count.textContent = n === 0 ? 'Kacheln antippen' : n === 1 ? '1 Kachel ausgewählt' : `${n} Kacheln ausgewählt`;
+    const list = chosen();
+    const n = list.length;
+    const away = list.filter((pick) => pick.item.hidden).length;
+    const sheets = Math.ceil(n / PER_PAGE);
+    const parts = [n === 1 ? '1 Kachel ausgewählt' : `${n} Kacheln ausgewählt`];
+    if (away) parts.push(`${away} davon ausgeblendet`);
+    parts.push(sheets === 1 ? '1 Seite' : `${sheets} Seiten`);
+    count.textContent = n === 0 ? 'Kacheln antippen' : parts.join(', ');
     create.disabled = n === 0;
+  }
+
+  // Remember the selection in this history entry.
+  function remember() {
+    const picking = document.body.classList.contains('picking');
+    history.replaceState(picking ? { picked: chosen().map((pick) => pick.key) } : null, '');
+  }
+
+  function choose(keys) {
+    for (const pick of picks) pick.box.checked = keys.includes(pick.key);
   }
 
   function setPicking(on) {
@@ -54,6 +73,13 @@
     start.hidden = on;
     for (const pick of picks) pick.link.inert = on;
     updateCount();
+  }
+
+  function stopPicking() {
+    choose([]);
+    setPicking(false);
+    remember();
+    start.querySelector('button').focus({ preventScroll: true });
   }
 
   function element(tag, className, text = '') {
@@ -101,45 +127,76 @@
     }
   }
 
-  function showSheet(on) {
-    if (on) buildPages();
-    document.body.classList.toggle('sheet-open', on);
-    sheet.hidden = !on;
-    document.title = on ? 'Kopiervorlage Digitale Werkzeugbox' : pageTitle;
-    window.scrollTo(0, 0);
+  // Show the sheet if the address asks for one, otherwise the normal page.
+  function fromAddress() {
+    const on = location.hash.startsWith(SHEET_HASH);
+    if (on) {
+      choose(decodeURIComponent(location.hash.slice(SHEET_HASH.length)).split(','));
+      buildPages();
+    }
+    const open = on && chosen().length > 0;
+    document.body.classList.toggle('sheet-open', open);
+    sheet.hidden = !open;
+    document.title = open ? 'Kopiervorlage Digitale Werkzeugbox' : pageTitle;
+    if (open) {
+      window.scrollTo(0, 0);
+      sheet.querySelector('h2').focus();
+    }
+  }
+
+  function changed() {
+    updateCount();
+    remember();
   }
 
   start.querySelector('button').addEventListener('click', () => {
     setPicking(true);
-    picks.find((pick) => !pick.item.hidden)?.box.focus({ preventScroll: true });
+    remember();
+    picks.find((pick) => !pick.item.hidden)?.box.focus();
   });
-  $('#panel-ueben .tiles').addEventListener('change', updateCount);
+  $('#panel-ueben .tiles').addEventListener('change', changed);
+  // Runs after the filter itself (script in index.html), so the count knows what is hidden now.
+  $('.filter').addEventListener('click', updateCount);
   // "Alle auswählen" follows the area filter; "Auswahl leeren" also clears tiles the filter hides.
   bar.querySelector('.all').addEventListener('click', () => {
     for (const pick of picks) if (!pick.item.hidden) pick.box.checked = true;
-    updateCount();
+    changed();
   });
   bar.querySelector('.none').addEventListener('click', () => {
-    for (const pick of picks) pick.box.checked = false;
-    updateCount();
+    choose([]);
+    changed();
   });
-  bar.querySelector('.cancel').addEventListener('click', () => {
-    setPicking(false);
-    start.querySelector('button').focus({ preventScroll: true });
+  bar.querySelector('.cancel').addEventListener('click', stopPicking);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !bar.hidden && bar.checkVisibility()) stopPicking();
   });
 
-  // The sheet gets its own history entry, so the browser's back button returns to the selection.
   create.addEventListener('click', () => {
-    history.pushState({ sheet: true }, '');
-    showSheet(true);
-  });
-  sheet.querySelector('.back').addEventListener('click', () => history.back());
-  sheet.querySelector('.print').addEventListener('click', () => window.print());
-  window.addEventListener('popstate', (event) => {
-    const on = Boolean(event.state?.sheet) && chosen().length > 0;
-    if (on) setPicking(true);
-    showSheet(on);
+    const address = SHEET_HASH + chosen().map((pick) => pick.key).join(',');
+    // If the browser blocks the new tab, show the sheet in this one.
+    if (!window.open(location.pathname + address, '_blank')) location.hash = address;
   });
 
-  start.hidden = false;
+  // The selection is still open in the first tab. If this tab cannot close itself
+  // (sheet opened from a link), go to the selection here.
+  sheet.querySelector('.back').addEventListener('click', () => {
+    window.close();
+    setTimeout(() => {
+      history.replaceState(null, '', location.pathname);
+      fromAddress();
+      setPicking(true);
+      remember();
+      create.focus();
+    }, 200);
+  });
+  sheet.querySelector('.print').addEventListener('click', () => window.print());
+  window.addEventListener('hashchange', fromAddress);
+
+  const before = history.state?.picked;
+  if (before) {
+    choose(before);
+    setPicking(true);
+  }
+  start.hidden = Boolean(before);
+  fromAddress();
 })();

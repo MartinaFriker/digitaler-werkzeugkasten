@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <rect width="192" height="192" fill="#bcd9f7"/>
+  <!-- Road -->
+  <rect y="132" width="192" height="60" fill="#12326b"/>
+  <path d="M8 164h32M64 164h32M120 164h32M176 164h16" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <!-- Speech bubble with a vowel: the voice steers the car -->
+  <path d="M96 18h56a12 12 0 0 1 12 12v32a12 12 0 0 1-12 12h-28l-16 14V74H96a12 12 0 0 1-12-12V30a12 12 0 0 1 12-12z" fill="#fff"/>
+  <path d="M110 62l14-34 14 34M115 51h18" fill="none" stroke="#12326b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Car -->
+  <path d="M14 94h18v7h-3v10h-7v-10h-8z" fill="#12326b"/>
+  <path d="M22 134v-20q0-6 7-7l25-3 16-14q5-4 12-4h26q7 0 12 5l15 14 25 5q12 3 12 14v10z" fill="#e5484d"/>
+  <path d="M68 104l11-9q3-2 7-2h6v11zM100 93h8q4 0 7 3l9 8h-24z" fill="#fff"/>
+  <circle cx="56" cy="134" r="17" fill="#12326b"/>
+  <circle cx="56" cy="134" r="7" fill="#ffc93c"/>
+  <circle cx="138" cy="134" r="17" fill="#12326b"/>
+  <circle cx="138" cy="134" r="7" fill="#ffc93c"/>
+</svg>
