@@ -27,7 +27,7 @@ Eine Sammelseite zur Übersicht für Sonderschule und Integration. Sie vereint e
 ## Capabilities and Constraints
 
 - Fünf Reiter: Lernen / Üben (Standardansicht), Assistive Technologien, Unterstützte Kommunikation, Strukturierung, Organisation.
-- Filter (Alle, Sprache, Mathematik) und Kopiervorlage gibt es nur bei Lernen / Üben.
+- Filter («Alle», «Sprache», «Mathematik», «Natur, Mensch, Gesellschaft») und Kopiervorlage gibt es nur bei Lernen / Üben.
 - Eine App kann in mehreren Reitern stehen.
 - Der blaue Balken mit dem Einleitungstext ist ein eigener Teil, getrennt von den Reitern.
 - Einfaches HTML, CSS und JavaScript ohne Build-Schritt, veröffentlicht mit GitHub Pages.
@@ -47,7 +47,7 @@ Noch offen:
 
 ## Evidence on Hand
 
-- 14 Angebote mit Bild, Beschreibung und Adresse in `index.html`. Eigene Zeichnungen und App-Bilder liegen in `img/`.
+- 15 Angebote mit Bild, Beschreibung und Adresse in `index.html`. Eigene Zeichnungen und App-Bilder liegen in `img/`.
 - Es gibt keine Nutzungszahlen, Rückmeldungen oder Referenzen. Solche Angaben nicht erfinden.
 
 ## Product Principles

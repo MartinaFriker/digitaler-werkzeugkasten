@@ -6,7 +6,7 @@
   <title>Digitale Werkzeugbox für Sonderschule und Integration</title>
   <meta name="description" content="Apps für Sonderschule und Integration: Uhrzeit lernen, mit Bildkarten kommunizieren, Gesagtes in Bildern zeigen.">
   <meta name="theme-color" content="#ffffff">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
   <header>
@@ -57,11 +57,12 @@
           <button type="button" data-area="" aria-pressed="true">Alle</button>
           <button type="button" data-area="sprache" aria-pressed="false">Sprache</button>
           <button type="button" data-area="mathematik" aria-pressed="false">Mathematik</button>
+          <button type="button" data-area="nmg" aria-pressed="false">Natur, Mensch, Gesellschaft</button>
         </div>
       </div>
 
       <!-- To add a tool, copy one <li> block and change the link, picture, name, text and shown address.
-           Only in this tab: data-areas lists the filter areas, separated by spaces: sprache mathematik
+           Only in this tab: data-areas lists the filter areas, separated by spaces: sprache mathematik nmg
            A tool that belongs to several tabs has its <li> block in each of them. -->
       <ul class="tiles">
         <li data-areas="sprache">
@@ -171,6 +172,18 @@
             <span class="text">
               <span>Liter, Deziliter, Zentiliter und Milliliter umrechnen, in 13 Levels.</span>
               <span class="url">rebeccabaechle.github.io/<wbr><span class="path">hohlmasse<svg class="new-tab" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4M14 4h6v6M20 4l-9 9"/></svg></span><span class="hidden-text"> (öffnet in neuem Tab)</span></span>
+            </span>
+          </a>
+        </li>
+        <li data-areas="nmg">
+          <a class="tile" href="/koerperblick/" target="_blank" rel="noopener">
+            <div class="tile-name">
+              <h2>Körperblick</h2>
+            </div>
+            <img src="img/koerperblick.svg" width="256" height="256" alt="">
+            <span class="text">
+              <span>In den Körper schauen und dem Essen auf seinem Weg folgen: die Verdauung, am Bildschirm oder mit VR&#8209;Brille.</span>
+              <span class="url">diklusion-werkzeugbox.ch/<wbr><span class="path">koerperblick<svg class="new-tab" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4M14 4h6v6M20 4l-9 9"/></svg></span><span class="hidden-text"> (öffnet in neuem Tab)</span></span>
             </span>
           </a>
         </li>

@@ -83,7 +83,7 @@ h1 img { display: block; width: 100%; height: auto; }
   text-wrap: balance;
 }
 
-/* Copy sheet on the left, filter beside it */
+/* Copy sheet button, the filter in a row below it */
 .toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -98,7 +98,6 @@ h1 img { display: block; width: 100%; height: auto; }
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-left: auto;
 }
 
 .filter[hidden] { display: none; }
@@ -240,7 +239,6 @@ a.tile:focus-visible { outline: 4px solid var(--navy); outline-offset: 3px; }
   .tabs svg { width: 30px; height: 30px; }
   .intro { margin-top: 20px; padding: 14px 16px; }
   .toolbar { padding-top: 56px; }
-  .filter { margin-left: 0; }
   .tiles { grid-template-columns: 1fr; padding-top: 28px; }
   .tiles > li { grid-row: auto; grid-template: auto 1fr / 120px 1fr; margin-bottom: 16px; }
   .tile { grid-template-columns: subgrid; }
