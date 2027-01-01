@@ -22,3 +22,7 @@
 	path = lernsachen-heft-ch
 	url = https://github.com/MartinaFriker/Lernsachen-Heft-CH.git
 	branch = main
+[submodule "koerperblick"]
+	path = koerperblick
+	url = https://github.com/MartinaFriker/koerperblick.git
+	branch = main
