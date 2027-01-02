@@ -49,7 +49,7 @@
         <div class="sheet-start" hidden>
           <button type="button">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 5h20l8 8v30H10z"/><path d="M29 5v9h9"/><path d="M16 21h6v6h-6zM26 21h6v6h-6zM16 31h6v6h-6zM27 32h1M32 36h1"/></svg>
-            <span>Kopiervorlage mit QR&#8209;Codes erstellen</span>
+            <span>Druckvorlage mit QR&#8209;Codes erstellen</span>
           </button>
         </div>
 
@@ -190,12 +190,12 @@
       </ul>
 
       <!-- Copy sheet: selection bar and printable pages, filled by js/copy-sheet.js -->
-      <div class="pick-bar" role="group" aria-label="Auswahl für die Kopiervorlage" hidden>
+      <div class="pick-bar" role="group" aria-label="Auswahl für die Druckvorlage" hidden>
         <span class="count" aria-live="polite"></span>
         <button type="button" class="all">Alle auswählen</button>
         <button type="button" class="none">Auswahl leeren</button>
         <button type="button" class="cancel">Abbrechen</button>
-        <button type="button" class="create">Kopiervorlage erstellen<svg class="new-tab" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4M14 4h6v6M20 4l-9 9"/></svg><span class="hidden-text"> (öffnet in neuem Tab)</span></button>
+        <button type="button" class="create">Druckvorlage erstellen<svg class="new-tab" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4M14 4h6v6M20 4l-9 9"/></svg><span class="hidden-text"> (öffnet in neuem Tab)</span></button>
       </div>
     </section>
 
@@ -309,9 +309,9 @@
 
   <footer><a href="impressum.html">Impressum und Datenschutz</a></footer>
 
-  <section class="sheet" aria-label="Kopiervorlage" hidden>
+  <section class="sheet" aria-label="Druckvorlage" hidden>
     <div class="sheet-tools">
-      <h2 tabindex="-1">Kopiervorlage</h2>
+      <h2 tabindex="-1">Druckvorlage</h2>
       <button type="button" class="back">Zurück zur Auswahl</button>
       <button type="button" class="print">Drucken oder als PDF speichern</button>
     </div>
@@ -334,6 +334,6 @@
   </script>
   <script src="js/tabs.js"></script>
   <script src="js/qrcode.js"></script>
-  <script src="js/copy-sheet.js?v=5"></script>
+  <script src="js/copy-sheet.js?v=6"></script>
 </body>
 </html>

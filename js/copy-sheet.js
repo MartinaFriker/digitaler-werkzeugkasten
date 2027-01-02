@@ -1,4 +1,4 @@
-// Copy sheet ("Kopiervorlage"): pick tiles, then print them with picture, name and QR code.
+// Copy sheet ("Druckvorlage"): pick tiles, then print them with picture, name and QR code.
 // The finished sheet opens in a new tab as this same page with /#vorlage=key,key,…
 // The selection itself is kept in the history entry, so it survives a reload without storing anything.
 // Only for the first tab. Everything is read from its tiles in index.html, so a new tile needs no extra work here.
@@ -137,7 +137,7 @@
     const open = on && chosen().length > 0;
     document.body.classList.toggle('sheet-open', open);
     sheet.hidden = !open;
-    document.title = open ? 'Kopiervorlage Digitale Werkzeugbox' : pageTitle;
+    document.title = open ? 'Druckvorlage Digitale Werkzeugbox' : pageTitle;
     if (open) {
       window.scrollTo(0, 0);
       sheet.querySelector('h2').focus();
